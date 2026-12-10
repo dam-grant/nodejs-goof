@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "adm-zip": "0.4.7",
+    "@aws-sdk/client-s3": "3.1188.0",
     "body-parser": "1.9.0",
     "cfenv": "^1.0.4",
     "consolidate": "0.14.5",
