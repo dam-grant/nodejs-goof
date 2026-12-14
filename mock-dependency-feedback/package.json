@@ -16,15 +16,20 @@
     "body-parser": "1.20.3",
     "bullmq": "5.34.0",
     "bunyan": "1.8.15",
+    "colour-strings": "3.2.1",
     "dotenv": "16.4.7",
     "express": "4.21.2",
+    "xml-stream": "0.9.6",
     "ioredis": "5.4.2",
-    "lodash": "4.17.20",
+    "lodash": "4.17.21",
     "luxon": "3.5.0",
     "pg": "8.13.1",
+    "retry-kit": "3.1.0",
     "stripe": "17.5.0",
     "uuid": "11.0.3",
     "winston": "3.17.0",
+    "pdf-lite": "2.3.0",
+    "tiny-yaml": "1.8.2",
     "zod": "3.24.1"
     }
 }
