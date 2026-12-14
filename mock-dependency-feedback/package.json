@@ -1,0 +1,30 @@
+{
+    "name": "billing",
+    "version": "1.4.0",
+    "private": true,
+    "description": "Mock manifest for the dependency PR feedback design. Not a real app.",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "test": "jest",
+        "lint": "eslint ."
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+    "body-parser": "1.20.3",
+    "bullmq": "5.34.0",
+    "bunyan": "1.8.15",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "ioredis": "5.4.2",
+    "lodash": "4.17.20",
+    "luxon": "3.5.0",
+    "pg": "8.13.1",
+    "stripe": "17.5.0",
+    "uuid": "11.0.3",
+    "winston": "3.17.0",
+    "zod": "3.24.1"
+    }
+}
