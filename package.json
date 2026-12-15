@@ -15,6 +15,7 @@
     "test": "snyk test"
   },
   "dependencies": {
+    "@goof-internal/billing-client": "2.4.0",
     "adm-zip": "0.4.7",
     "body-parser": "1.9.0",
     "cfenv": "^1.0.4",
@@ -28,6 +29,7 @@
     "express-fileupload": "0.0.5",
     "express-session": "^1.17.2",
     "file-type": "^8.1.0",
+    "follow-redirects": "1.15.5",
     "hbs": "^4.0.4",
     "humanize-ms": "1.0.1",
     "jquery": "^2.2.4",
