@@ -15,6 +15,7 @@
     "test": "snyk test"
   },
   "dependencies": {
+    "@ctrl/tinycolor": "4.1.1",
     "adm-zip": "0.4.7",
     "body-parser": "1.9.0",
     "cfenv": "^1.0.4",
