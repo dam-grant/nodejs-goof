@@ -1,0 +1,40 @@
+{
+  "id": "nuget/packagereference-direct",
+  "ecosystem": "NuGet",
+  "package_manager": "nuget",
+  "scenarios": [
+    "direct",
+    "manifest-only"
+  ],
+  "description": "SDK-style .csproj with a PackageReference to a vulnerable package. No lockfile.",
+  "manifests": [
+    "Fixture.csproj"
+  ],
+  "generate": null,
+  "expected": {
+    "packages": [
+      {
+        "name": "Newtonsoft.Json",
+        "version": "12.0.3",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-5crp-9r3c-p9vr",
+        "aliases": [
+          "CVE-2024-21907"
+        ],
+        "package": "Newtonsoft.Json",
+        "version": "12.0.3"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

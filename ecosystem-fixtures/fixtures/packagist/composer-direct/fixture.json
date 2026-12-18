@@ -1,0 +1,45 @@
+{
+  "id": "packagist/composer-direct",
+  "ecosystem": "Packagist",
+  "package_manager": "composer",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "composer.json and composer.lock with a vulnerable direct package.",
+  "manifests": [
+    "composer.json",
+    "composer.lock"
+  ],
+  "generate": {
+    "tool": "composer",
+    "image": "composer:2",
+    "command": "composer update --no-install --no-plugins --no-scripts --no-interaction"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "guzzlehttp/psr7",
+        "version": "1.8.2",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-q7rv-6hp3-vh96",
+        "aliases": [
+          "CVE-2022-24775"
+        ],
+        "package": "guzzlehttp/psr7",
+        "version": "1.8.2"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

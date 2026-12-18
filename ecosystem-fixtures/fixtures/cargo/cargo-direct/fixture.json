@@ -1,0 +1,46 @@
+{
+  "id": "cargo/cargo-direct",
+  "ecosystem": "crates.io",
+  "package_manager": "cargo",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "Cargo.toml and Cargo.lock with a vulnerable direct crate.",
+  "manifests": [
+    "Cargo.toml",
+    "Cargo.lock"
+  ],
+  "generate": {
+    "tool": "cargo",
+    "image": "rust:1",
+    "command": "cargo generate-lockfile"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "time",
+        "version": "0.1.45",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "RUSTSEC-2020-0071",
+        "aliases": [
+          "GHSA-wcg3-cvx6-7396",
+          "CVE-2020-26235"
+        ],
+        "package": "time",
+        "version": "0.1.45"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

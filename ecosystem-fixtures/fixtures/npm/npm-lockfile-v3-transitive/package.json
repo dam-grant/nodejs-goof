@@ -1,0 +1,8 @@
+{
+  "name": "fixture-npm-lockfile-v3-transitive",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "request": "2.88.2"
+  }
+}

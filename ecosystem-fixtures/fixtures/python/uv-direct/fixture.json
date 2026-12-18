@@ -1,0 +1,47 @@
+{
+  "id": "python/uv-direct",
+  "ecosystem": "PyPI",
+  "package_manager": "uv",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "uv project with uv.lock and a vulnerable direct dependency.",
+  "manifests": [
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "generate": {
+    "tool": "uv",
+    "image": "python:3.13",
+    "setup": "pip install uv",
+    "command": "uv lock"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "pyyaml",
+        "version": "5.3.1",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-8q59-q68h-6hv4",
+        "aliases": [
+          "CVE-2020-14343",
+          "PYSEC-2021-142"
+        ],
+        "package": "pyyaml",
+        "version": "5.3.1"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

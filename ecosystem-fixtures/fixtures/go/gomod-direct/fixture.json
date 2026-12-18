@@ -1,0 +1,46 @@
+{
+  "id": "go/gomod-direct",
+  "ecosystem": "Go",
+  "package_manager": "go-modules",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "go.mod and go.sum with a vulnerable direct module that the code imports.",
+  "manifests": [
+    "go.mod",
+    "go.sum"
+  ],
+  "generate": {
+    "tool": "go",
+    "image": "golang:1.24",
+    "command": "go mod tidy"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "golang.org/x/text",
+        "version": "0.3.5",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GO-2021-0113",
+        "aliases": [
+          "GHSA-ppp9-7jff-5vj2",
+          "CVE-2021-38561"
+        ],
+        "package": "golang.org/x/text",
+        "version": "0.3.5"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

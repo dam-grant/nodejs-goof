@@ -1,0 +1,45 @@
+{
+  "id": "rubygems/bundler-direct",
+  "ecosystem": "RubyGems",
+  "package_manager": "bundler",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "Gemfile and Gemfile.lock with a vulnerable direct gem.",
+  "manifests": [
+    "Gemfile",
+    "Gemfile.lock"
+  ],
+  "generate": {
+    "tool": "bundler",
+    "image": "ruby:3.3",
+    "command": "bundle lock"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "rack",
+        "version": "2.0.8",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-5f9h-9pjv-v6j7",
+        "aliases": [
+          "CVE-2020-8161"
+        ],
+        "package": "rack",
+        "version": "2.0.8"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

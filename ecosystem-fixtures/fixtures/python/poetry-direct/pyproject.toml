@@ -1,0 +1,11 @@
+[project]
+name = "fixture-poetry-direct"
+version = "1.0.0"
+description = "Test fixture: Poetry project with a vulnerable direct dependency"
+requires-python = ">=3.9"
+dependencies = [
+    "requests==2.19.1",
+]
+
+[tool.poetry]
+package-mode = false

@@ -1,0 +1,63 @@
+{
+  "id": "npm/npm-lockfile-v3-transitive",
+  "ecosystem": "npm",
+  "package_manager": "npm",
+  "scenarios": [
+    "transitive",
+    "lockfile"
+  ],
+  "description": "Vulnerable package only reachable through another dependency (request -> tough-cookie).",
+  "manifests": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "generate": {
+    "tool": "npm",
+    "image": "node:22",
+    "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "request",
+        "version": "2.88.2",
+        "direct": true,
+        "scope": "prod"
+      },
+      {
+        "name": "tough-cookie",
+        "version": "2.5.0",
+        "direct": false,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-p8p7-x288-28g6",
+        "aliases": [
+          "CVE-2023-28155"
+        ],
+        "package": "request",
+        "version": "2.88.2"
+      },
+      {
+        "id": "GHSA-72xf-g2v4-qvf3",
+        "aliases": [
+          "CVE-2023-26136"
+        ],
+        "package": "tough-cookie",
+        "version": "2.5.0",
+        "path": [
+          "request",
+          "tough-cookie"
+        ]
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "python/requirements-pinned",
+  "ecosystem": "PyPI",
+  "package_manager": "pip",
+  "scenarios": [
+    "direct",
+    "manifest-only"
+  ],
+  "description": "requirements.txt with a pinned vulnerable package. No lockfile.",
+  "manifests": [
+    "requirements.txt"
+  ],
+  "generate": null,
+  "expected": {
+    "packages": [
+      {
+        "name": "pyyaml",
+        "version": "5.3.1",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-8q59-q68h-6hv4",
+        "aliases": [
+          "CVE-2020-14343",
+          "PYSEC-2021-142"
+        ],
+        "package": "pyyaml",
+        "version": "5.3.1"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

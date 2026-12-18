@@ -1,0 +1,45 @@
+{
+  "id": "npm/yarn-classic-direct",
+  "ecosystem": "npm",
+  "package_manager": "yarn-classic",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "Yarn v1 (classic) yarn.lock with a vulnerable direct dependency.",
+  "manifests": [
+    "package.json",
+    "yarn.lock"
+  ],
+  "generate": {
+    "tool": "yarn",
+    "image": "node:22",
+    "command": "yarn install --ignore-scripts --no-progress --non-interactive && rm -rf node_modules"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "lodash",
+        "version": "4.17.4",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-jf85-cpcp-j695",
+        "aliases": [
+          "CVE-2019-10744"
+        ],
+        "package": "lodash",
+        "version": "4.17.4"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

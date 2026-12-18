@@ -1,0 +1,12 @@
+{
+    "name": "fixtures/composer-direct",
+    "description": "Test fixture: Composer project with a vulnerable direct dependency",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "guzzlehttp/psr7": "1.8.2"
+    },
+    "config": {
+        "allow-plugins": false
+    }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "maven/pom-direct",
+  "ecosystem": "Maven",
+  "package_manager": "maven",
+  "scenarios": [
+    "direct",
+    "transitive",
+    "manifest-only"
+  ],
+  "description": "pom.xml with log4j-core 2.14.1 (Log4Shell). Scanner must resolve the pom to see log4j-api.",
+  "manifests": [
+    "pom.xml"
+  ],
+  "generate": null,
+  "expected": {
+    "packages": [
+      {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "direct": true,
+        "scope": "prod"
+      },
+      {
+        "name": "org.apache.logging.log4j:log4j-api",
+        "version": "2.14.1",
+        "direct": false,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-jfh8-c2jp-5v3q",
+        "aliases": [
+          "CVE-2021-44228"
+        ],
+        "package": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

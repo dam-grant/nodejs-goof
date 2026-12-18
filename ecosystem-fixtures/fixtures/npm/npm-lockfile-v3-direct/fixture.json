@@ -1,0 +1,45 @@
+{
+  "id": "npm/npm-lockfile-v3-direct",
+  "ecosystem": "npm",
+  "package_manager": "npm",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "npm lockfile v3 with a vulnerable direct dependency.",
+  "manifests": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "generate": {
+    "tool": "npm",
+    "image": "node:22",
+    "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "lodash",
+        "version": "4.17.4",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-jf85-cpcp-j695",
+        "aliases": [
+          "CVE-2019-10744"
+        ],
+        "package": "lodash",
+        "version": "4.17.4"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

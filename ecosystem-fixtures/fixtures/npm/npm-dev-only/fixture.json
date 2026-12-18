@@ -1,0 +1,52 @@
+{
+  "id": "npm/npm-dev-only",
+  "ecosystem": "npm",
+  "package_manager": "npm",
+  "scenarios": [
+    "dev-scope",
+    "lockfile"
+  ],
+  "description": "Vulnerable package is a devDependency only. Scanner must report it with dev scope.",
+  "manifests": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "generate": {
+    "tool": "npm",
+    "image": "node:22",
+    "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "ms",
+        "version": "2.1.3",
+        "direct": true,
+        "scope": "prod"
+      },
+      {
+        "name": "lodash",
+        "version": "4.17.4",
+        "direct": true,
+        "scope": "dev"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-jf85-cpcp-j695",
+        "aliases": [
+          "CVE-2019-10744"
+        ],
+        "package": "lodash",
+        "version": "4.17.4",
+        "scope": "dev"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

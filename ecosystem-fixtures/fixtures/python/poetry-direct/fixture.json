@@ -1,0 +1,47 @@
+{
+  "id": "python/poetry-direct",
+  "ecosystem": "PyPI",
+  "package_manager": "poetry",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "Poetry project (PEP 621 pyproject) with poetry.lock and a vulnerable direct dependency.",
+  "manifests": [
+    "pyproject.toml",
+    "poetry.lock"
+  ],
+  "generate": {
+    "tool": "poetry",
+    "image": "python:3.13",
+    "setup": "pip install poetry",
+    "command": "poetry lock"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "requests",
+        "version": "2.19.1",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-x84v-xcm2-53pg",
+        "aliases": [
+          "CVE-2018-18074",
+          "PYSEC-2018-28"
+        ],
+        "package": "requests",
+        "version": "2.19.1"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

@@ -1,0 +1,57 @@
+# Runs once this folder is its own repository (GitHub only reads workflows
+# from the repository root's .github/workflows).
+name: fixtures
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *" # nightly: advisory and baseline drift
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate fixtures and standalone.json
+        run: python3 scripts/validate.py --matrix
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
+
+  baseline:
+    # Scores OSV-Scanner against every fixture and checks expected advisories
+    # against live OSV data. A failure here means the advisory data or the
+    # baseline scanner changed: review and update fixture.json files.
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Install OSV-Scanner
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.8.0
+      - name: Check expected advisories against OSV
+        run: python3 scripts/osv_check.py
+      - name: Scan fixtures with OSV-Scanner
+        # osv-scanner exits 1 when it finds vulnerabilities, which is expected here.
+        run: |
+          set +e
+          "$(go env GOPATH)/bin/osv-scanner" scan source -r --all-packages --format json fixtures > osv.json
+          code=$?
+          [ "$code" -le 1 ] || exit "$code"
+      - name: Score OSV-Scanner
+        run: |
+          python3 scripts/adapters/osv_scanner.py osv.json --out results/osv-scanner
+          python3 scripts/score.py results/osv-scanner

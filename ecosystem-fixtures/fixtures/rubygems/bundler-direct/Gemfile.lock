@@ -1,0 +1,18 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    rack (2.0.8)
+
+PLATFORMS
+  ruby
+  x86_64-linux
+
+DEPENDENCIES
+  rack (= 2.0.8)
+
+CHECKSUMS
+  bundler (4.0.18) sha256=02d9a17429de1847b4e0c9f27a9ee4b20c0a74c0a641b4e77195d6019e3618ac
+  rack (2.0.8) sha256=f98171fb30e104950abe1e9fb97c177d8bb5643dd649bc2ed837864eb596a0c5
+
+BUNDLED WITH
+  4.0.18

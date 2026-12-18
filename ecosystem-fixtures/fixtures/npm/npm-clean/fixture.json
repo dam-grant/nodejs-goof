@@ -1,0 +1,36 @@
+{
+  "id": "npm/npm-clean",
+  "ecosystem": "npm",
+  "package_manager": "npm",
+  "scenarios": [
+    "clean",
+    "lockfile"
+  ],
+  "description": "Negative control. No known vulnerabilities. Any finding is a false positive.",
+  "manifests": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "generate": {
+    "tool": "npm",
+    "image": "node:22",
+    "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "ms",
+        "version": "2.1.3",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [],
+    "clean": true,
+    "must_not_report": []
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}

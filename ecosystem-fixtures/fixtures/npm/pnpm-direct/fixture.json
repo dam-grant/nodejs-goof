@@ -1,0 +1,46 @@
+{
+  "id": "npm/pnpm-direct",
+  "ecosystem": "npm",
+  "package_manager": "pnpm",
+  "scenarios": [
+    "direct",
+    "lockfile"
+  ],
+  "description": "pnpm-lock.yaml with a vulnerable direct dependency.",
+  "manifests": [
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "generate": {
+    "tool": "pnpm",
+    "image": "node:22",
+    "setup": "corepack enable && export COREPACK_ENABLE_DOWNLOAD_PROMPT=0",
+    "command": "pnpm install --lockfile-only --ignore-scripts"
+  },
+  "expected": {
+    "packages": [
+      {
+        "name": "lodash",
+        "version": "4.17.4",
+        "direct": true,
+        "scope": "prod"
+      }
+    ],
+    "must_report": [
+      {
+        "id": "GHSA-jf85-cpcp-j695",
+        "aliases": [
+          "CVE-2019-10744"
+        ],
+        "package": "lodash",
+        "version": "4.17.4"
+      }
+    ],
+    "must_not_report": [],
+    "clean": false
+  },
+  "verified": {
+    "source": "osv.dev",
+    "date": "2026-12-18"
+  }
+}
